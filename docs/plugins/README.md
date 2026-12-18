@@ -1,12 +1,12 @@
-# Plugin inventory
+# EstateHub plugin inventory
 
-WP-CLI returned an empty plugin list for EstateHub Phase 1. No active, inactive or bundled plugins are installed. The PHP theme, WordPress search and WordPress-provided jQuery cover the current behavior.
+These four plugins are active. They use core WordPress tables. See the root [setup guide](../../README.md) for the installation order.
 
-| Planned for Phase 2 | Intended use |
-| --- | --- |
-| Custom Post Type UI | Register the property post type for admin and public queries. |
-| Advanced Custom Fields | Edit structured property facts in the dashboard. |
-| Contact Form 7 | Handle inquiries on Contact Us after mail configuration. |
-| Custom EstateHub filtering plugin | Add structured criteria to the property catalog. |
+| Plugin | Version tested | Role |
+| --- | --- | --- |
+| [Custom Post Type UI](custom-post-type-ui.md) | 1.19.3 | Property editor and type and location taxonomies |
+| [Advanced Custom Fields](advanced-custom-fields.md) | 6.8.13.1 | Nine editable facts per listing |
+| [Contact Form 7](contact-form-7.md) | 6.2.6 | General contact and listing inquiries |
+| [EstateHub Property Filter](estatehub-property-filter.md) | 1.0 | AJAX search and filters |
 
-When adding a plugin, run `wp plugin list`, update this inventory and the project README, and create `docs/plugins/<plugin-slug>.md`. Record the version, purpose, settings, exact usage locations, request flow, hooks and important functions, database reads and writes, a real code example, verification steps and interview questions with answers. Keep private settings out of examples.
+Keep each guide, the setup scripts and root README in sync with dashboard configuration changes. Never add real inquiries, credentials or SQL dumps to Git.
