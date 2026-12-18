@@ -27,3 +27,4 @@ access.txt
 *.sql*
 .env*
 wp-config*.php
+!/setup-*.php

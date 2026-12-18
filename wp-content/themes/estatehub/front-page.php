@@ -23,16 +23,22 @@
 <section class="tint"><div class="wrap block">
 <h2>Browse by property type</h2>
 <div class="grid types">
-<?php foreach ( ['Villa','Apartment','House'] as $kind ) : ?>
-<a class="row" href="<?php echo esc_url(get_search_link($kind)); ?>"><?php echo esc_html($kind); ?>s <?php estate_icon('up'); ?></a>
+<?php foreach ( get_terms(['taxonomy'=>'property_type']) as $term ) : ?>
+<a class="row" href="<?php echo esc_url(get_term_link($term)); ?>"><?php echo esc_html($term->name); ?> <?php estate_icon('up'); ?></a>
 <?php endforeach; ?>
 </div>
 </div></section>
 <section class="wrap block">
 <h2>Popular locations</h2>
 <div class="grid locations">
-<?php foreach ( ['LA'=>'Los Angeles','NY'=>'New York','Miami'=>'Miami'] as $key=>$city ) : ?>
-<a class="picture" href="<?php echo esc_url(get_search_link($city)); ?>"><?php estate_photo($key); ?><h3><?php echo esc_html($city); ?> <?php estate_icon('up'); ?></h3></a>
+<?php foreach ( get_terms(['taxonomy'=>'property_location','orderby'=>'count','order'=>'DESC']) as $city ) :
+    $cover = get_posts(['post_type'=>'property','numberposts'=>1,'tax_query'=>[
+        ['taxonomy'=>'property_location','terms'=>$city->term_id],
+    ]]);
+?>
+<a class="picture" href="<?php echo esc_url(get_term_link($city)); ?>">
+<?php echo get_the_post_thumbnail($cover[0]->ID,'large'); ?>
+<h3><?php echo esc_html($city->name); ?> <?php estate_icon('up'); ?></h3></a>
 <?php endforeach; ?>
 </div>
 </section>

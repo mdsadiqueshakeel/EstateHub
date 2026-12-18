@@ -1,6 +1,7 @@
 <?php
 add_action( 'after_setup_theme', function () {
     add_theme_support( 'title-tag' );
+    add_theme_support( 'post-thumbnails' );
     add_theme_support( 'html5', [ 'search-form', 'style', 'script' ] );
     register_nav_menu( 'primary', 'Main navigation' );
 } );
@@ -10,22 +11,24 @@ add_action( 'wp_enqueue_scripts', function () {
     wp_enqueue_script( 'estatehub', get_theme_file_uri( 'assets/site.js' ), [ 'jquery' ], '1.0', true );
 } );
 
-function estate_catalog_id() {
-    return (int) ( get_page_by_path( 'properties' )->ID ?? 0 );
+add_action('pre_get_posts', function ($query) {
+    if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+        $query->set('post_type','property');
+    }
+});
+
+function estate_value($name) {
+    return function_exists('get_field') ? get_field($name) : get_post_meta(get_the_ID(),$name,true);
 }
 
-// Keep native keyword searches inside the property collection.
-add_action( 'pre_get_posts', function ( $query ) {
-    if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
-        $query->set( 'post_type', 'page' );
-        $query->set( 'post_parent', estate_catalog_id() ?: -1 );
-    }
-} );
+function estate_image($size = 'large') {
+    if ( has_post_thumbnail() ) the_post_thumbnail($size);
+    else estate_photo('detail');
+}
 
-add_filter( 'page_template', function ( $template ) {
-    $parent = wp_get_post_parent_id( get_queried_object_id() );
-    return $parent && $parent === estate_catalog_id() ? get_theme_file_path( 'property.php' ) : $template;
-} );
+function estate_price() {
+    echo esc_html('$'.number_format_i18n((int)estate_value('price')).(estate_value('status')==='For rent' ? ' / mo' : ''));
+}
 
 function estate_photo( $key, $alt = '', $eager = false ) {
     $images = [
@@ -62,4 +65,3 @@ function estate_links() {
     }
     echo '</ul>';
 }
-
