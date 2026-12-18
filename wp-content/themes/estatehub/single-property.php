@@ -12,6 +12,8 @@
 <?php if ( estate_value('amenities') ) : ?>
 <p>Amenities · <?php echo esc_html(implode(', ',(array)estate_value('amenities'))); ?></p>
 <?php endif; ?>
-<a class="btn" href="<?php echo esc_url(home_url('/contact/')); ?>">Get in touch <?php estate_icon('up'); ?></a>
+<h3>Inquire about <?php the_title(); ?></h3>
+<strong>Reference #L<?php the_ID(); ?></strong>
+<?php estate_form('inquiry'); ?>
 </div></article>
 <?php get_footer(); ?>

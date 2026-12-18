@@ -65,3 +65,13 @@ function estate_links() {
     }
     echo '</ul>';
 }
+
+function estate_form($name) {
+    $id = (int)get_option('estatehub_form_'.$name);
+    if ( $id && shortcode_exists('contact-form-7') ) {
+        echo '<p>Local demo · Use sample details only. External delivery is disabled.</p>';
+        echo do_shortcode('[contact-form-7 id="'.$id.'"]');
+    } else {
+        echo '<p>Inquiries are currently unavailable.</p>';
+    }
+}

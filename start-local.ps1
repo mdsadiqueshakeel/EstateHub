@@ -20,11 +20,12 @@ if (!(Test-EstatePort 3307)) {
     Wait-EstatePort 3307
 }
 if (!(Test-EstatePort 8091)) {
-    Start-Process -WindowStyle Hidden -WorkingDirectory $PSScriptRoot -FilePath "$runtime\php84\php.exe" -ArgumentList '-d zend_extension=php_opcache.dll -d opcache.enable_cli=1 -d opcache.revalidate_freq=0 -S 127.0.0.1:8091 router.php' -RedirectStandardError "$state\server.log"
+    Start-Process -WindowStyle Hidden -WorkingDirectory $PSScriptRoot -FilePath "$runtime\php84\php.exe" -ArgumentList '-d zend_extension=php_opcache.dll -d opcache.enable_cli=1 -d opcache.revalidate_freq=0 -d SMTP=127.0.0.1 -d smtp_port=18025 -S 127.0.0.1:8091 router.php' -RedirectStandardError "$state\server.log"
     Wait-EstatePort 8091
 }
 $url = 'http://127.0.0.1:8091/'
 if ((Invoke-WebRequest $url -UseBasicParsing).Content -notmatch 'EstateHub') { throw 'Check port 8091' }
 $url
+
 
 

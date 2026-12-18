@@ -126,7 +126,7 @@ article img{aspect-ratio:1.2}
 .slides:after{background:linear-gradient(90deg,#041c17bd,#06161460),linear-gradient(#071e1966,transparent,#071e1966)}
 form{padding:7px 7px 7px 13px;gap:6px}
 form .btn{padding:0;width:46px;min-height:46px}
-form span{display:none}
+.hero form span,.block form[role=search] span{display:none}
 input{font-size:16px}
 input::placeholder{font-size:13px}
 .controls button{width:42px;height:42px}
@@ -135,4 +135,17 @@ input::placeholder{font-size:13px}
 .grid{margin-top:25px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Inquiry and contact forms */
+.split>div,.wpcf7{min-width:0}
+.wpcf7 form{display:block;padding:clamp(16px,3vw,32px);width:100%}
+.wpcf7 p{margin:0 0 16px}
+.wpcf7 label{display:block;font-size:14px;font-weight:bold}
+.wpcf7 input,.wpcf7 textarea{display:block;width:100%;border:1px solid var(--line);padding:10px;border-radius:6px;margin-top:5px;font:16px Arial;color:inherit}
+.wpcf7 textarea{height:125px;resize:vertical}
+.wpcf7 input[type=submit]{background:var(--green);color:white;cursor:pointer}
+.wpcf7 form .wpcf7-response-output{margin:12px 0;font-size:15px}
+.wpcf7 .wpcf7-spinner{position:absolute}
 
+.wpcf7-form-control-wrap{display:block;padding-bottom:23px}
+.wpcf7 .wpcf7-not-valid-tip{position:absolute;top:calc(100% - 22px);font-size:13px}
+.wpcf7 label+br{display:none}
