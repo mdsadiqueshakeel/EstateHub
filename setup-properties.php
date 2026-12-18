@@ -1,5 +1,8 @@
 <?php
-if ( ! defined('WP_CLI') ) exit;
+if ( PHP_SAPI !== 'cli' || ! defined('WP_CLI') || ! WP_CLI ) {
+    http_response_code(403);
+    exit;
+}
 if ( ! post_type_exists('property') || ! taxonomy_exists('property_location') || ! acf_get_field('field_eh_price') ) {
     WP_CLI::error('Check plugin activation and run setup-schema.php first.');
 }

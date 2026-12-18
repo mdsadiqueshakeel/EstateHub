@@ -1,5 +1,8 @@
 <?php
-if ( ! defined('WP_CLI') ) exit;
+if ( PHP_SAPI !== 'cli' || ! defined('WP_CLI') || ! WP_CLI ) {
+    http_response_code(403);
+    exit;
+}
 if ( ! class_exists('WPCF7_ContactForm') ) WP_CLI::error('Activate Contact Form 7 first.');
 foreach ( ['general'=>'General contact','inquiry'=>'Property inquiry'] as $key=>$title ) {
     $option = 'estatehub_form_'.$key;

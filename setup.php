@@ -1,6 +1,9 @@
 <?php
 // Run with wp eval-file on a fresh site. Existing pages are never updated.
-if ( ! defined( 'WP_CLI' ) ) exit;
+if ( PHP_SAPI !== 'cli' || ! defined('WP_CLI') || ! WP_CLI ) {
+    http_response_code(403);
+    exit;
+}
 
 function estate_seed_page( $slug, $title, $copy, $parent = 0, $facts = [] ) {
     if ( get_page_by_path( $parent ? "properties/$slug" : $slug ) ) {

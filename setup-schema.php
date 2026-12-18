@@ -1,6 +1,9 @@
 <?php
 // Run via WP-CLI before setup-properties.php, in a separate invocation.
-if ( ! defined('WP_CLI') ) exit;
+if ( PHP_SAPI !== 'cli' || ! defined('WP_CLI') || ! WP_CLI ) {
+    http_response_code(403);
+    exit;
+}
 if ( ! function_exists('acf_import_field_group') || ! function_exists('cptui_register_single_post_type') ) {
     WP_CLI::error('Activate ACF and CPT UI first.');
 }

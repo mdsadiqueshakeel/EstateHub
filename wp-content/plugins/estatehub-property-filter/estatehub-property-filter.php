@@ -25,6 +25,7 @@ function eh_matches($input) {
         $value = trim($input[$key] ?? '');
         if ( $value === '' ) continue;
         if ( $key === 'keyword' ) {
+            if ( strlen($value) > 256 ) return new WP_Error('length','Please shorten your search.');
             $args['s'] = sanitize_text_field($value);
         } elseif ( $key === 'status' ) {
             if ( ! isset(eh_status_choices()[$value]) ) return new WP_Error('status','Choose a valid status.');
@@ -61,7 +62,12 @@ function eh_cards($query) {
 add_action('wp_ajax_eh_filter','eh_filter_ajax');
 add_action('wp_ajax_nopriv_eh_filter','eh_filter_ajax');
 function eh_filter_ajax() {
-    check_ajax_referer('eh_filter','nonce');
+    if ( $_SERVER['REQUEST_METHOD'] !== 'POST' ) {
+        wp_send_json_error('Use POST for property search.',405);
+    }
+    if ( ! is_string($_POST['nonce'] ?? null) || ! check_ajax_referer('eh_filter','nonce',false) ) {
+        wp_send_json_error('Search session expired. Refresh this page.',403);
+    }
     $query = eh_matches(wp_unslash($_POST));
     if ( is_wp_error($query) ) wp_send_json_error($query->get_error_message(),400);
     ob_start();
@@ -73,6 +79,7 @@ add_shortcode('estatehub_filter',function () {
     $initial = ['keyword'=>get_search_query(false)];
     if ( is_tax() ) $initial[get_queried_object()->taxonomy] = (string)get_queried_object_id();
     $query = eh_matches($initial);
+    if ( is_wp_error($query) ) return '<p>'.esc_html($query->get_error_message()).'</p>';
     ob_start();
     require __DIR__.'/form.php';
     return ob_get_clean();
