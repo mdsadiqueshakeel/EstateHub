@@ -31,3 +31,5 @@ wp-config*.php
 !/wp-content/plugins/
 /wp-content/plugins/*
 !/wp-content/plugins/estatehub-property-filter/
+!/INTERVIEW_PREPARATION.md
+!/DEMO_SCRIPT.md

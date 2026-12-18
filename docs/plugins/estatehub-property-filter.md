@@ -32,8 +32,8 @@ request = $.post(form.attr('action'), form.serialize())
 
 ## Request and database flow
 
-1. WordPress dispatches action eh_filter at admin-ajax.php to the signed-in or public hook. check_ajax_referer('eh_filter','nonce') rejects an invalid token with HTTP 403.
-2. eh_matches() accepts only known fields. It rejects arrays, negative or malformed integers, nonexistent terms, unrecognized statuses and reversed price ranges. It sanitizes text after wp_unslash(). Invalid criteria produce HTTP 400.
+1. WordPress dispatches action eh_filter at admin-ajax.php to the signed-in or public hook. The handler requires POST (405 for other methods). check_ajax_referer('eh_filter','nonce',false) rejects an invalid token with HTTP 403.
+2. eh_matches() accepts only known fields. It rejects keywords longer than 256 bytes, arrays, negative or malformed integers, nonexistent terms, unrecognized statuses and reversed price ranges. It sanitizes text after wp_unslash(). Invalid criteria produce HTTP 400.
 3. WP_Query reads published, unprotected property rows in wp_posts. Keyword s searches titles, excerpts and descriptions. tax_query joins wp_term_relationships and wp_term_taxonomy for selected type and location. WordPress resolves IDs through term data. meta_query compares price and beds numerically in wp_postmeta and uses exact status. Filters combine with AND. Price bounds are inclusive. Beds means at least that many.
 4. eh_cards() buffers the theme's template-parts/card.php HTML, then restores global post data. wp_send_json_success() sends the markup and count. Escaping happens in the card and field templates before HTML insertion. The live search never updates database rows.
 
