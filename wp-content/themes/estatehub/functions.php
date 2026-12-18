@@ -7,9 +7,13 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
+    if ( ! is_page('contact') && ! is_singular('property') ) {
+        wp_dequeue_script('contact-form-7');
+        wp_dequeue_style('contact-form-7');
+    }
     wp_enqueue_style( 'estatehub', get_stylesheet_uri(), [], filemtime( get_stylesheet_directory() . '/style.css' ) );
-    wp_enqueue_script( 'estatehub', get_theme_file_uri( 'assets/site.js' ), [ 'jquery' ], '1.0', true );
-} );
+    wp_enqueue_script( 'estatehub', get_theme_file_uri( 'assets/site.js' ), [ 'jquery' ], '1.1', true );
+}, 30 );
 
 add_action('pre_get_posts', function ($query) {
     if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
@@ -30,18 +34,35 @@ function estate_price() {
     echo esc_html('$'.number_format_i18n((int)estate_value('price')).(estate_value('status')==='For rent' ? ' / mo' : ''));
 }
 
+// Only the visible hero slide competes for the initial download.
 function estate_photo( $key, $alt = '', $eager = false ) {
-    $images = [
-        '160058'=>'1600585154340-be6161a56a0c', '161349'=>'1613490493576-7fde63acd811',
-        '160060'=>'1600607687920-4e2a09cf159d', '160059'=>'1600596542815-ffad4c1539a9',
-        '151291'=>'1512917774080-9991f1c4c750', '160056'=>'1600566753086-00f18fb6b3ea',
-        'about'=>'1600047509807-ba8f99d2cdde', 'LA'=>'1534190760961-74e8c1c5c3da',
-        'NY'=>'1534430480872-3498386e7856', 'Miami'=>'1514214246283-d427a95c5d2f',
-        'detail'=>'1511818966892-d7d671e672a2',
-    ];
-    $file = $images[$key] ?? $images['detail'];
-    printf( '<img src="%s" alt="%s" loading="%s">', esc_url( get_theme_file_uri( "assets/$file.jpg" ) ), esc_attr( $alt ), $eager ? 'eager' : 'lazy' );
+    $id = ['about'=>'160004', 'detail'=>'151181'][$key] ?? $key;
+    $small = get_theme_file_uri("assets/$id-900.webp");
+    $large = get_theme_file_uri("assets/$id-1800.webp");
+    $defer = ! $eager && in_array($key, ['161349','151291'], true);
+    $prefix = $defer ? 'data-' : '';
+    $sizes = in_array($key, ['about','detail'], true) ? '(max-width: 820px) 90vw, 44vw' : '100vw';
+    ?>
+    <img alt="<?php echo esc_attr($alt); ?>" width="900" height="<?php echo $key === 'about' ? 755 : 600; ?>"
+        sizes="<?php echo esc_attr($sizes); ?>"
+        <?php echo $prefix; ?>srcset="<?php echo esc_url($small); ?> 900w, <?php echo esc_url($large); ?> 1800w"
+        <?php echo $prefix; ?>src="<?php echo esc_url($large); ?>"
+        <?php echo $eager ? 'fetchpriority="high"' : 'loading="lazy"'; ?>>
+    <?php
 }
+
+add_action('wp_head', function () {
+    if ( is_404() || is_search() ) return;
+    $description = 'Explore homes for sale and rent in Los Angeles, Miami and New York with EstateHub.';
+    if ( is_singular('property') || is_page(['contact','about']) ) {
+        $description = wp_trim_words(wp_strip_all_tags(get_post_field('post_content',get_queried_object_id())), 24);
+    } elseif ( is_tax() ) {
+        $description = 'Explore '.single_term_title('',false).' listings and compare property details on EstateHub.';
+    } elseif ( is_post_type_archive('property') ) {
+        $description = 'Find your next home by location, price, bedrooms, property type and status on EstateHub.';
+    }
+    printf('<meta name="description" content="%s">', esc_attr($description));
+});
 
 function estate_icon( $name ) {
     $paths = [
@@ -60,7 +81,10 @@ function estate_icon( $name ) {
 function estate_links() {
     echo '<ul>';
     foreach ( [ ''=>'Home', 'properties'=>'Properties', 'about'=>'About Us', 'contact'=>'Contact Us' ] as $slug=>$label ) {
-        $current = $slug ? is_page( $slug ) : is_front_page();
+        $current = $slug ? is_page($slug) : is_front_page();
+        if ( $slug === 'properties' ) {
+            $current = is_post_type_archive('property') || is_singular('property') || is_tax() || is_search();
+        }
         printf( '<li><a %s href="%s">%s</a></li>', $current ? 'aria-current="page"' : '', esc_url( home_url( '/' . $slug ) . ( $slug ? '/' : '' ) ), esc_html( $label ) );
     }
     echo '</ul>';

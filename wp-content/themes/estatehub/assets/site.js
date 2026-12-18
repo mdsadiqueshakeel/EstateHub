@@ -17,7 +17,18 @@ jQuery(function ($) {
     $('.controls button').on('click', function () {
         const step = $(this).is(':last-child') ? 1 : -1;
         current = (current + step + slides.length) % slides.length;
-        slides.css('opacity', 0).eq(current).css('opacity', 1);
+        const next = slides[current];
+        if (next.dataset.src) {
+            next.loading = 'eager';
+            next.srcset = next.dataset.srcset;
+            next.src = next.dataset.src;
+            delete next.dataset.src;
+        }
+        function show() {
+            if (next === slides[current]) slides.css('opacity', 0).eq(current).css('opacity', 1);
+        }
+        if (next.complete) show();
+        else $(next).one('load', show);
         $('.controls span').text(String(current + 1).padStart(2, '0'));
     });
 });

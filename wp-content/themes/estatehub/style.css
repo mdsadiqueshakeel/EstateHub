@@ -10,13 +10,13 @@ a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit;border:0;background:none;min-width:0}
 button{cursor:pointer;padding:0}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;flex:none}
-img{display:block;width:100%;object-fit:cover}
+img{display:block;width:100%;height:auto;object-fit:cover}
 .wrap{width:min(86%,1300px);margin:auto}
 .row,.btn,.outline,.link,.brand,.controls,ul,form,.place,.facts,.facts span,.eyebrow{display:flex;align-items:center;gap:12px}
 .row{justify-content:space-between}
-h1,h2,h3,blockquote{margin:0;font:normal clamp(42px,5.4vw,84px)/1.09 Georgia,serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+h1,h2,h3,.price,blockquote{margin:0;font:normal clamp(42px,5.4vw,84px)/1.09 Georgia,serif;letter-spacing:-.045em;overflow-wrap:anywhere}
 h2{font-size:clamp(36px,3.7vw,60px)}
-h3{font-size:clamp(24px,2vw,34px);letter-spacing:-.03em}
+h3,.card h2,.price,.copy h2{font-size:clamp(24px,2vw,34px);letter-spacing:-.03em}
 p{margin:24px 0 32px;line-height:1.75}
 .block{padding-block:clamp(56px,5.7vw,100px)}
 .eyebrow,small,cite{font:600 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:2px}
@@ -71,7 +71,9 @@ form button{min-height:54px}
 .picture img{height:100%;transition:transform .6s}
 .card:hover img,.picture:hover img{transform:scale(1.04)}
 .picture small{position:absolute;top:17px;left:17px;background:var(--paper);padding:8px 13px;border-radius:5px;letter-spacing:1px}
+.card{display:flex;flex-direction:column;min-width:0}
 .card .row{margin:20px 0 8px;flex-wrap:wrap;gap:5px}
+.card .place{margin-top:auto}
 .place,.facts{color:#55645d;font-size:14px;gap:6px}
 .facts{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;gap:16px;flex-wrap:wrap}
 .facts span{gap:7px}
@@ -88,6 +90,8 @@ blockquote{font-size:clamp(24px,2.1vw,38px);line-height:1.35;letter-spacing:-.02
 cite{display:block;margin-top:22px}
 .block form,.title{margin:32px 0}
 article img{aspect-ratio:2;max-height:680px}
+.copy .wpcf7 img{aspect-ratio:auto}
+.copy a:not(.btn){text-decoration:underline;text-underline-offset:3px}
 .copy{max-width:720px;margin:35px auto}
 footer{background:var(--green);color:var(--paper);padding:64px 0 35px}
 .cta{border-bottom:1px solid #ffffff38;margin-bottom:46px;padding-bottom:45px}

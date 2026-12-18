@@ -31,13 +31,21 @@
 <section class="wrap block">
 <h2>Popular locations</h2>
 <div class="grid locations">
-<?php foreach ( get_terms(['taxonomy'=>'property_location','orderby'=>'count','order'=>'DESC']) as $city ) :
-    $cover = get_posts(['post_type'=>'property','numberposts'=>1,'tax_query'=>[
-        ['taxonomy'=>'property_location','terms'=>$city->term_id],
-    ]]);
+<?php
+// Build all location covers from one list, using WordPress's primed term cache.
+$covers = [];
+$homes = get_posts(['post_type'=>'property','numberposts'=>-1,'has_password'=>false]);
+foreach ( $homes as $home ) {
+    if ( ! has_post_thumbnail($home) ) continue;
+    $cities = get_the_terms($home,'property_location');
+    if ( ! is_array($cities) ) continue;
+    foreach ( $cities as $term ) $covers[$term->term_id] ??= $home->ID;
+}
+foreach ( get_terms(['taxonomy'=>'property_location','orderby'=>'count','order'=>'DESC']) as $city ) :
 ?>
 <a class="picture" href="<?php echo esc_url(get_term_link($city)); ?>">
-<?php echo get_the_post_thumbnail($cover[0]->ID,'large'); ?>
+<?php if ( isset($covers[$city->term_id]) ) echo get_the_post_thumbnail($covers[$city->term_id],'large');
+else estate_photo('detail'); ?>
 <h3><?php echo esc_html($city->name); ?> <?php estate_icon('up'); ?></h3></a>
 <?php endforeach; ?>
 </div>

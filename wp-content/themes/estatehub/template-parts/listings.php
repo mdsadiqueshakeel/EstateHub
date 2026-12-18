@@ -1,7 +1,8 @@
 <div class="grid">
 <?php
 $homes = new WP_Query([
-    'post_type'=>'property','posts_per_page'=>3,'orderby'=>'ID','order'=>'ASC',
+    'post_type'=>'property','post_status'=>'publish','has_password'=>false,'no_found_rows'=>true,
+    'posts_per_page'=>3,'orderby'=>'ID','order'=>'ASC',
     'meta_query'=>[['key'=>'featured','value'=>'1']],
 ]);
 while ( $homes->have_posts() ) {

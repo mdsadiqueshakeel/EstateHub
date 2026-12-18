@@ -12,7 +12,7 @@
 endwhile; ?>
 </div>
 <?php the_posts_pagination(); else : ?>
-<h2><?php echo is_404() ? 'Page not found' : 'No matching homes'; ?></h2>
+<h1><?php echo is_404() ? 'Page not found' : 'No matching homes'; ?></h1>
 <a class="link" href="<?php echo esc_url(home_url('/properties/')); ?>">Browse all properties <?php estate_icon('arrow'); ?></a>
 <?php endif; ?>
 </section>
