@@ -8,7 +8,7 @@ defined('ABSPATH') || exit;
 
 add_action('wp_enqueue_scripts', function () {
     if ( ! ( is_post_type_archive('property') || is_tax(['property_type','property_location']) || is_search() ) ) return;
-    wp_enqueue_style('eh-filter', plugins_url('filter.css',__FILE__), ['estatehub'], '1.0');
+    wp_enqueue_style('eh-filter', plugins_url('filter.css',__FILE__), ['estatehub'], '1.1');
     wp_enqueue_script('eh-filter', plugins_url('filter.js',__FILE__), ['jquery'], '1.0', true);
 });
 
