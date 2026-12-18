@@ -28,3 +28,6 @@ access.txt
 .env*
 wp-config*.php
 !/setup-*.php
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/estatehub-property-filter/
